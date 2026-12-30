@@ -5812,7 +5812,7 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
 
   return (
     <div
-      className="relative overflow-hidden select-none"
+      className="pan-canvas relative overflow-hidden select-none"
       style={{ width: "100vw", height: "calc(100vh - 44px)", cursor: dragging.current ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

@@ -1,3 +1,10 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Pannable canvas: touch-action is resolved up to the nearest scroll container,
+   so nodes with overflow-hidden would otherwise let the browser steal touch drags. */
+.pan-canvas,
+.pan-canvas * {
+  touch-action: none;
+}
