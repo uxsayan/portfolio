@@ -9,14 +9,14 @@ interface ThemeOption {
 
 const THEME_OPTIONS: ThemeOption[] = [
   {
-    value: "default-light",
-    label: "Default - Light",
-    swatches: ["#F5F2EC", "#EDEBE4", "#C77B32"],
-  },
-  {
     value: "ocean-abyss",
     label: "Ocean Abyss - Dark",
     swatches: ["#0B1120", "#131C31", "#3B82F6"],
+  },
+  {
+    value: "default-light",
+    label: "Default - Light",
+    swatches: ["#F5F2EC", "#EDEBE4", "#C77B32"],
   },
   {
     value: "deep-forest",
