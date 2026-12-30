@@ -5758,6 +5758,7 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
   });
   const dragging = useRef(false);
   const last = useRef({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const pan = useCallback((dx: number, dy: number) => {
     const STEPS = 12;
@@ -5774,6 +5775,7 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
   }, []);
 
   const onPointerDown = useCallback((e: React.PointerEvent) => {
+    if (e.pointerType === "touch") return; // touch is handled by the native touch listeners below
     if ((e.target as HTMLElement).closest("a, button, input, textarea")) return;
     dragging.current = true;
     last.current = { x: e.clientX, y: e.clientY };
@@ -5789,6 +5791,62 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
   }, []);
 
   const onPointerUp = useCallback(() => { dragging.current = false; }, []);
+
+  // Touch panning (iPad / tablets). Native non-passive touch listeners are used because
+  // iOS Safari does not reliably deliver pointermove for touch drags. A drag can start
+  // anywhere (including on cards/buttons); a plain tap still clicks normally.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const t = { x: 0, y: 0, active: false, moved: false };
+    let suppressClick = false;
+
+    const onStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) { t.active = false; return; }
+      t.x = e.touches[0].clientX;
+      t.y = e.touches[0].clientY;
+      t.active = true;
+      t.moved = false;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!t.active || e.touches.length !== 1) return;
+      const cx = e.touches[0].clientX;
+      const cy = e.touches[0].clientY;
+      const dx = cx - t.x;
+      const dy = cy - t.y;
+      if (!t.moved && Math.hypot(dx, dy) < 6) return; // tap slop
+      t.moved = true;
+      t.x = cx;
+      t.y = cy;
+      e.preventDefault();
+      setOffset(o => ({ x: o.x + dx, y: o.y + dy }));
+    };
+    const onEnd = () => {
+      if (t.moved) {
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 350);
+      }
+      t.active = false;
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (!suppressClick) return;
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    el.addEventListener("touchcancel", onEnd);
+    el.addEventListener("click", onClickCapture, true);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+      el.removeEventListener("click", onClickCapture, true);
+    };
+  }, []);
 
   // Keyboard arrow panning
   useEffect(() => {
@@ -5812,6 +5870,7 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
 
   return (
     <div
+      ref={containerRef}
       className="pan-canvas relative overflow-hidden select-none"
       style={{ width: "100vw", height: "calc(100vh - 44px)", cursor: dragging.current ? "grabbing" : "grab", touchAction: "none" }}
       onPointerDown={onPointerDown}
@@ -5822,10 +5881,11 @@ function DesktopCanvas({ dark, theme, onOpen, onOpenResume }: { dark: boolean; t
     >
       {/* The panning layer — scaled 10% */}
       <div className="absolute" style={{
-        left: offset.x, top: offset.y,
+        left: 0, top: 0,
         width: CW, height: CH,
-        transform: `scale(${SCALE})`,
+        transform: `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${SCALE})`,
         transformOrigin: "top left",
+        willChange: "transform",
       }}>
 
         <CanvasSVG dark={dark} theme={theme} />
