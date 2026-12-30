@@ -201,7 +201,7 @@ export default function CaseStudy() {
             prj_{project.slug.replace(/-/g, "_")}
           </span>
           <button
-            onClick={() => setTheme(dark ? "default-light" : "default-dark")}
+            onClick={() => setTheme(dark ? "default-light" : "ocean-abyss")}
             className="flex items-center gap-1.5 font-mono text-[10px] px-2.5 py-1 rounded"
             style={{
               color: "var(--muted-foreground)",

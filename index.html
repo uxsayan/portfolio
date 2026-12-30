@@ -93,13 +93,13 @@
         (function() {
           var STORAGE_KEY = "sc-portfolio-theme";
           var theme = localStorage.getItem(STORAGE_KEY);
-          var validThemes = ["default-dark", "default-light", "ocean-abyss", "deep-forest", "lemon-fizz", "sakura"];
+          var validThemes = ["default-light", "ocean-abyss", "deep-forest", "lemon-fizz", "sakura"];
           if (theme === "sky-blue") theme = "default-light"; // migrate
           if (theme === "depth-forest") theme = "deep-forest"; // migrate
           if (!theme || !validThemes.includes(theme)) {
             // Migrate old boolean key
             var old = localStorage.getItem("sc-portfolio-dark");
-            theme = (old === "false") ? "default-light" : "default-dark";
+            theme = (old === "false") ? "default-light" : "ocean-abyss";
           }
           document.documentElement.setAttribute("data-theme", theme);
 
@@ -125,10 +125,9 @@
         })();
       </script>
       <style>
-        html, body { height: 100%; margin: 0; background-color: #111010; color-scheme: light dark; }
+        html, body { height: 100%; margin: 0; background-color: #0B1120; color-scheme: light dark; }
         #root { height: 100%; }
         html[data-theme="default-light"] body { background-color: #F5F2EC; }
-        html[data-theme="default-dark"]  body { background-color: #111010; }
         html[data-theme="ocean-abyss"]   body { background-color: #0B1120; }
         html[data-theme="deep-forest"]   body { background-color: #040805; }
         html[data-theme="lemon-fizz"]    body { background-color: #F7F5EF; }

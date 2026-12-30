@@ -61,12 +61,6 @@ const ESRI_GRAY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canv
 const ESRI_GRAY_ATTR = '&copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, DeLorme, NAVTEQ'
 
 const TILE_LAYERS: Record<string, { url: string; attribution: string; filter?: string }> = {
-  // Default dark: invert the grey canvas → near-black background, warm tint
-  "default-dark": {
-    url: ESRI_GRAY_URL,
-    attribution: ESRI_GRAY_ATTR,
-    filter: "invert(1) brightness(0.75) sepia(0.2) hue-rotate(180deg)",
-  },
   // Default light: keep the natural grey canvas, very slight warm nudge
   "default-light": {
     url: ESRI_GRAY_URL,
@@ -102,7 +96,6 @@ const TILE_LAYERS: Record<string, { url: string; attribution: string; filter?: s
 // ─── Accent colors per theme ───────────────────────────────────────────────────
 
 const THEME_ACCENTS: Record<string, { accent: string; lived: string; studied: string; working: string; visited: string }> = {
-  "default-dark":  { accent: "#E0954A", lived: "#E0954A", studied: "#4a8fe8", working: "#5cd89a", visited: "#6b6560" },
   "default-light": { accent: "#C77B32", lived: "#C77B32", studied: "#2563eb", working: "#16a34a", visited: "#9ca3af" },
   "ocean-abyss":   { accent: "#3B9FD4", lived: "#3B9FD4", studied: "#a78bfa", working: "#34d399", visited: "#3a5a7a" },
   "deep-forest":   { accent: "#5DB87A", lived: "#5DB87A", studied: "#60a5fa", working: "#fbbf24", visited: "#4a6a4c" },
@@ -947,7 +940,7 @@ export function JourneyMap({ onClose, pageMode }: JourneyMapProps) {
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersRef = useRef<L.Marker[]>([]);
   const photoMarkersRef = useRef<L.Marker[]>([]);
-  const accents = THEME_ACCENTS[theme] ?? THEME_ACCENTS["default-dark"];
+  const accents = THEME_ACCENTS[theme] ?? THEME_ACCENTS["ocean-abyss"];
 
   // ── Live map view state (drives compass viewport rect) ────────────────────────
   const [mapView, setMapView] = useState<{ lat: number; lng: number; zoom: number }>({ lat: 18, lng: 82, zoom: 4.5 });
@@ -1235,7 +1228,7 @@ export function JourneyMap({ onClose, pageMode }: JourneyMapProps) {
     });
     mapRef.current = map;
 
-    const cfg = TILE_LAYERS[theme] ?? TILE_LAYERS["default-dark"];
+    const cfg = TILE_LAYERS[theme] ?? TILE_LAYERS["ocean-abyss"];
     const tile = L.tileLayer(cfg.url, { attribution: cfg.attribution, maxZoom: 18 });
     tile.addTo(map);
     tileLayerRef.current = tile;
@@ -1244,7 +1237,7 @@ export function JourneyMap({ onClose, pageMode }: JourneyMapProps) {
     const pane = map.getPanes().tilePane as HTMLElement;
     if (cfg.filter) pane.style.filter = cfg.filter;
 
-    buildMarkers(map, THEME_ACCENTS[theme] ?? THEME_ACCENTS["default-dark"]);
+    buildMarkers(map, THEME_ACCENTS[theme] ?? THEME_ACCENTS["ocean-abyss"]);
     buildPhotoMarkers(map);
 
     // Rebuild photo cards on every zoom change so they scale up/down
@@ -1271,7 +1264,7 @@ export function JourneyMap({ onClose, pageMode }: JourneyMapProps) {
     if (!map) return;
 
     if (tileLayerRef.current) tileLayerRef.current.remove();
-    const cfg = TILE_LAYERS[theme] ?? TILE_LAYERS["default-dark"];
+    const cfg = TILE_LAYERS[theme] ?? TILE_LAYERS["ocean-abyss"];
     const newTile = L.tileLayer(cfg.url, { attribution: cfg.attribution, maxZoom: 18 });
     newTile.addTo(map);
     tileLayerRef.current = newTile;
@@ -1279,7 +1272,7 @@ export function JourneyMap({ onClose, pageMode }: JourneyMapProps) {
     const pane = map.getPanes().tilePane as HTMLElement;
     pane.style.filter = cfg.filter ?? "";
 
-    buildMarkers(map, THEME_ACCENTS[theme] ?? THEME_ACCENTS["default-dark"]);
+    buildMarkers(map, THEME_ACCENTS[theme] ?? THEME_ACCENTS["ocean-abyss"]);
     buildPhotoMarkers(map);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);

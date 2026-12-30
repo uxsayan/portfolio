@@ -39,7 +39,7 @@ export default function NotFound() {
           style={{ color: "var(--muted-foreground)" }}>
           <ArrowLeft size={10} /> pipeline
         </Link>
-        <button onClick={() => setTheme(dark ? "default-light" : "default-dark")}
+        <button onClick={() => setTheme(dark ? "default-light" : "ocean-abyss")}
           className="flex items-center gap-1.5 font-mono text-[9px] px-2.5 py-1 rounded"
           style={{ color: "var(--muted-foreground)", border: "1px solid var(--border)", background: "var(--node-header)" }}>
           <span>{dark ? "☀" : "☽"}</span>{dark ? "light" : "dark"}

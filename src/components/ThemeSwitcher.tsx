@@ -9,11 +9,6 @@ interface ThemeOption {
 
 const THEME_OPTIONS: ThemeOption[] = [
   {
-    value: "default-dark",
-    label: "Default - Dark",
-    swatches: ["#111010", "#252320", "#E0954A"],
-  },
-  {
     value: "default-light",
     label: "Default - Light",
     swatches: ["#F5F2EC", "#EDEBE4", "#C77B32"],

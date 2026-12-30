@@ -1,4 +1,4 @@
-@custom-variant dark (&:is([data-theme="default-dark"] *), &:is([data-theme="ocean-abyss"] *), &:is([data-theme="deep-forest"] *));
+@custom-variant dark (&:is([data-theme="ocean-abyss"] *), &:is([data-theme="deep-forest"] *));
 
 /* ── DEFAULT LIGHT (cream canvas) ────────────────────────────────── */
 :root,
@@ -65,69 +65,6 @@
   /* IBM shell accent glow */
   --ibm-shell-glow: 0 0 24px rgba(199,123,50,0.14), inset 0 1px 0 rgba(255,255,255,0.85);
   --ibm-shell-tint: rgba(199, 123, 50, 0.06);
-}
-
-/* ── DEFAULT DARK (near-black) ────────────────────────────────────── */
-[data-theme="default-dark"] {
-  --card-shadow: 0 4px 28px rgba(0, 0, 0, 0.45);
-  --modal-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(237, 233, 227, 0.06);
-  --modal-overlay: rgba(10, 9, 8, 0.9);
-  --popover-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  --primary-pill-bg: rgba(224, 149, 74, 0.08);
-  --primary-pill-shadow: 0 0 18px rgba(224, 149, 74, 0.28), inset 0 1px 0 rgba(224, 149, 74, 0.1);
-  --shell: #FAF8F4;
-  --shell-dark: rgba(22, 20, 18, 0.96);
-  --background: #111010;
-  --foreground: #EDE9E3;
-  --card: rgba(32, 28, 24, 0.55);
-  --card-foreground: #EDE9E3;
-  --popover: rgba(32, 28, 24, 0.88);
-  --popover-foreground: #EDE9E3;
-  --primary: #E0954A;
-  --primary-foreground: #111010;
-  --secondary: #252320;
-  --secondary-foreground: #EDE9E3;
-  --muted: #252320;
-  --muted-foreground: #A8A29C;
-  --accent: #E0954A;
-  --accent-foreground: #111010;
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: rgba(237, 233, 227, 0.16);
-  --input: #252320;
-  --input-background: #252320;
-  --switch-background: #3A3630;
-  --ring: #E0954A;
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: #1C1916;
-  --sidebar-foreground: #EDE9E3;
-  --sidebar-primary: #E0954A;
-  --sidebar-primary-foreground: #111010;
-  --sidebar-accent: #252320;
-  --sidebar-accent-foreground: #EDE9E3;
-  --sidebar-border: rgba(237, 233, 227, 0.16);
-  --sidebar-ring: #E0954A;
-  --node-header: rgba(255, 255, 255, 0.055);
-  --dot-color: rgba(237, 233, 227, 0.07);
-  --dot-rest: rgba(237, 233, 227, 0.07);
-  --dot-active: #E0954A;
-  --connector: rgba(237, 233, 227, 0.28);
-  /* connector-label chrome — neutral, theme-invariant */
-  --conn-label-bg: rgba(14, 13, 12, 0.72);
-  --conn-label-text: #A8A29C;
-  --conn-label-border: rgba(237, 233, 227, 0.28);
-  /* drag-to-pan badge — fully opaque */
-  --drag-badge-bg: #1A1816;
-  --drag-badge-glow: rgba(224, 149, 74, 0.12);
-  /* IBM shell accent glow */
-  --ibm-shell-glow: 0 0 32px rgba(224,149,74,0.22), 0 4px 28px rgba(0,0,0,0.45), inset 0 1px 0 rgba(237,233,227,0.07);
-  --ibm-shell-tint: rgba(224, 149, 74, 0.06);
 }
 
 /* ── OCEAN ABYSS (new dark) ──────────────────────────────────────── */

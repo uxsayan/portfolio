@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
 
-export type Theme = "default-dark" | "default-light" | "ocean-abyss" | "deep-forest" | "lemon-fizz" | "sakura";
+export type Theme = "default-light" | "ocean-abyss" | "deep-forest" | "lemon-fizz" | "sakura";
 
 const STORAGE_KEY = "sc-portfolio-theme";
-const DEFAULT_THEME: Theme = "default-dark";
-const VALID_THEMES: Theme[] = ["default-dark", "default-light", "ocean-abyss", "deep-forest", "lemon-fizz", "sakura"];
+const DEFAULT_THEME: Theme = "ocean-abyss";
+const VALID_THEMES: Theme[] = ["default-light", "ocean-abyss", "deep-forest", "lemon-fizz", "sakura"];
 
 function isDarkTheme(theme: Theme): boolean {
-  return theme === "default-dark" || theme === "ocean-abyss" || theme === "deep-forest";
+  return theme === "ocean-abyss" || theme === "deep-forest";
 }
 
 function getInitialTheme(): Theme {
@@ -17,7 +17,7 @@ function getInitialTheme(): Theme {
   if (stored === "sky-blue") return "default-light";
   if (stored === "depth-forest") return "deep-forest";
   const oldStored = localStorage.getItem("sc-portfolio-dark");
-  if (oldStored !== null) return oldStored === "false" ? "default-light" : "default-dark";
+  if (oldStored !== null) return oldStored === "false" ? "default-light" : DEFAULT_THEME;
   return DEFAULT_THEME;
 }
 

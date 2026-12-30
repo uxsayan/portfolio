@@ -16,7 +16,6 @@ import {
 } from "./Home";
 
 const DOT_COLORS: Record<string, { dot: string; glow: string }> = {
-  "default-dark":  { dot: "rgba(237, 233, 227, 0.07)", glow: "#111010" },
   "default-light": { dot: "rgba(26, 24, 22, 0.10)",    glow: "transparent" },
   "ocean-abyss":   { dot: "#2A3855",                   glow: "#0B1120" },
   "deep-forest":   { dot: "#152018",                   glow: "#040805" },
@@ -224,9 +223,9 @@ export default function WorkPage() {
           glowRadius={180}
           sparkle={false}
           waveAmplitude={0}
-          gradientFrom={DOT_COLORS[theme]?.dot ?? DOT_COLORS["default-dark"].dot}
-          gradientTo={DOT_COLORS[theme]?.dot ?? DOT_COLORS["default-dark"].dot}
-          glowColor={DOT_COLORS[theme]?.glow ?? DOT_COLORS["default-dark"].glow}
+          gradientFrom={DOT_COLORS[theme]?.dot ?? DOT_COLORS["ocean-abyss"].dot}
+          gradientTo={DOT_COLORS[theme]?.dot ?? DOT_COLORS["ocean-abyss"].dot}
+          glowColor={DOT_COLORS[theme]?.glow ?? DOT_COLORS["ocean-abyss"].glow}
         />
       </div>
 
